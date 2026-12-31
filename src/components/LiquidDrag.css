@@ -260,10 +260,14 @@
   .liquid-drag__repo {
     left: 50%;
     transform: translateX(-50%);
-    bottom: 10.5%;
+    bottom: 11.5%;
     padding: 0.5rem 1rem;
     font-size: 0.76rem;
     white-space: nowrap;
+  }
+
+  .liquid-drag__dots {
+    bottom: 5%;
   }
 
   .liquid-drag__repo:hover {

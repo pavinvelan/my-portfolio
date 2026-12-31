@@ -291,67 +291,101 @@ function createRenderer(canvas, items, refresh) {
     const description = item.description || '';
 
     if (isStacked) {
-      // Mobile / portrait stacked single-card layout
+      // Mobile / portrait stacked single-card layout (vertically balanced above repo button)
       const contentW = W - padX * 2;
-      const labelSize = Math.round(clamp(H * 0.028, 12, 18));
-      const titleSizePx = Math.round(clamp(W * 0.072, 26, 48));
-      const bodySize = Math.round(clamp(W * 0.036, 15, 22));
-      const pillFont = Math.round(clamp(W * 0.028, 12, 17));
+      const labelSize = Math.round(clamp(W * 0.025, 18, 24));
+      let titleSizePx = Math.round(clamp(W * 0.062, 34, 58));
+      const bodySize = Math.round(clamp(W * 0.032, 22, 30));
+      const pillFont = Math.round(clamp(W * 0.025, 17, 23));
 
-      let y = padY;
+      ctx.font = `${Math.max(600, fontWeight)} ${titleSizePx}px ${fontFamily}`;
+      let titleLines = wrapLines(ctx, item.title, contentW, 3);
+      while (titleLines.length > 2 && titleSizePx > 42) {
+        titleSizePx = Math.round(titleSizePx * 0.92);
+        ctx.font = `${Math.max(600, fontWeight)} ${titleSizePx}px ${fontFamily}`;
+        titleLines = wrapLines(ctx, item.title, contentW, 3);
+      }
+
+      ctx.font = `400 ${bodySize}px ${fontFamily}`;
+      const descLines = wrapLines(ctx, description, contentW, 7);
+
+      // Measure pill rows so we can vertically center the entire content block
+      ctx.font = `600 ${pillFont}px ${fontFamily}`;
+      const pillH = Math.round(pillFont * 2.1);
+      const gapX = Math.round(pillFont * 0.52);
+      const gapY = Math.round(pillFont * 0.5);
+      const maxUsableBottom = Math.round(H * 0.79);
+      const pillRows = [];
+      let row = [];
+      let rowX = 0;
+      for (const tool of techList) {
+        const tw = ctx.measureText(tool).width;
+        const pw = Math.round(tw + pillFont * 1.45);
+        if (row.length > 0 && rowX + pw > contentW) {
+          pillRows.push(row);
+          row = [];
+          rowX = 0;
+        }
+        row.push({ tool, pw });
+        rowX += pw + gapX;
+      }
+      if (row.length > 0) pillRows.push(row);
+
+      const labelBlockH = labelSize * 1.85;
+      const titleBlockH = titleLines.length * titleSizePx * 1.12;
+      const dividerGapTop = H * 0.022;
+      const dividerGapBottom = H * 0.032;
+      const descBlockH = descLines.length * bodySize * 1.42;
+      const pillsGapTop = H * 0.03;
+      const fullPillsH = pillRows.length ? pillRows.length * pillH + (pillRows.length - 1) * gapY : 0;
+      const availableH = Math.max(0, maxUsableBottom - padY);
+      const rawBlockH = labelBlockH + titleBlockH + dividerGapTop + 3 + dividerGapBottom + descBlockH + pillsGapTop + fullPillsH;
+      const startY = rawBlockH < availableH ? padY + Math.round((availableH - rawBlockH) * 0.44) : padY;
+
+      let y = startY;
       ctx.font = `700 ${labelSize}px ${fontFamily}`;
       ctx.fillStyle = rgba(inkRgb, 0.58);
       ctx.fillText(label, padX, y);
-      y += labelSize * 1.9;
+      y += labelBlockH;
 
       ctx.font = `${Math.max(600, fontWeight)} ${titleSizePx}px ${fontFamily}`;
       ctx.fillStyle = rgba(inkRgb, 0.96);
-      const titleLines = wrapLines(ctx, item.title, contentW, 3);
       for (const line of titleLines) {
         ctx.fillText(line, padX, y);
         y += titleSizePx * 1.12;
       }
 
-      y += H * 0.025;
+      y += dividerGapTop;
       ctx.fillStyle = rgba(inkRgb, 0.25);
-      ctx.fillRect(padX, y, Math.min(contentW * 0.22, 72), 3);
-      y += H * 0.04;
+      ctx.fillRect(padX, y, Math.min(contentW * 0.2, 84), 3);
+      y += 3 + dividerGapBottom;
 
       ctx.font = `400 ${bodySize}px ${fontFamily}`;
-      ctx.fillStyle = rgba(inkRgb, 0.82);
-      const descLines = wrapLines(ctx, description, contentW, 5);
+      ctx.fillStyle = rgba(inkRgb, 0.84);
       for (const line of descLines) {
         ctx.fillText(line, padX, y);
         y += bodySize * 1.42;
       }
 
-      y += H * 0.035;
+      y += pillsGapTop;
       ctx.font = `600 ${pillFont}px ${fontFamily}`;
-      let px = padX;
-      const pillH = Math.round(pillFont * 2.15);
-      const gapX = Math.round(pillFont * 0.55);
-      const gapY = Math.round(pillFont * 0.55);
-      const maxBottom = H - padY * 2.9;
-
-      for (const tool of techList) {
-        const tw = ctx.measureText(tool).width;
-        const pw = Math.round(tw + pillFont * 1.5);
-        if (px + pw > padX + contentW && px > padX) {
-          px = padX;
-          y += pillH + gapY;
+      for (const pRow of pillRows) {
+        if (y + pillH > maxUsableBottom) break;
+        let px = padX;
+        for (const { tool, pw } of pRow) {
+          drawRoundedRect(ctx, px, y, pw, pillH, pillH / 2);
+          ctx.fillStyle = rgba(inkRgb, 0.11);
+          ctx.fill();
+          ctx.strokeStyle = rgba(inkRgb, 0.24);
+          ctx.lineWidth = 1.5;
+          ctx.stroke();
+          ctx.fillStyle = rgba(inkRgb, 0.92);
+          ctx.textBaseline = 'middle';
+          ctx.fillText(tool, px + pillFont * 0.72, y + pillH / 2 + 1);
+          ctx.textBaseline = 'top';
+          px += pw + gapX;
         }
-        if (y + pillH > maxBottom) break;
-        drawRoundedRect(ctx, px, y, pw, pillH, pillH / 2);
-        ctx.fillStyle = rgba(inkRgb, 0.1);
-        ctx.fill();
-        ctx.strokeStyle = rgba(inkRgb, 0.22);
-        ctx.lineWidth = 1.5;
-        ctx.stroke();
-        ctx.fillStyle = rgba(inkRgb, 0.9);
-        ctx.textBaseline = 'middle';
-        ctx.fillText(tool, px + pillFont * 0.75, y + pillH / 2 + 1);
-        ctx.textBaseline = 'top';
-        px += pw + gapX;
+        y += pillH + gapY;
       }
     } else {
       // Desktop / wide split card: Left = Title, Right = Description & Technologies (Git link button sits cleanly overlaid at bottom-right)

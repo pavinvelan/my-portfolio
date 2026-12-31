@@ -67,7 +67,7 @@ const Projects = () => {
       </div>
 
       <div className="relative">
-        <div className="rounded-3xl overflow-hidden border border-slate-200 shadow-[0_16px_48px_rgba(15,23,42,0.1)] h-[520px] sm:h-[480px] lg:h-[500px]">
+        <div className="rounded-3xl overflow-hidden border border-slate-200 shadow-[0_16px_48px_rgba(15,23,42,0.1)] h-[410px] sm:h-[460px] lg:h-[500px]">
           <LiquidDrag
             layout="split"
             items={items}
