@@ -1,6 +1,6 @@
 # Developer Portfolio - React Vite Version
 
-A modern developer portfolio built with React and Vite, converted from the original Next.js version.
+A modern developer portfolio built with React and Vite.
 
 ## 🚀 Features
 
