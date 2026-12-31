@@ -24,7 +24,7 @@ function Layout() {
           interactive
         />
       </div>
-      <main className="min-h-screen relative z-10 mx-auto px-6 sm:px-12 lg:max-w-[70rem] xl:max-w-[76rem] 2xl:max-w-[92rem] text-slate-900">
+      <main className="min-h-screen relative z-10 mx-auto px-4 sm:px-8 md:px-12 lg:max-w-[70rem] xl:max-w-[76rem] 2xl:max-w-[92rem] text-slate-900 overflow-x-clip">
         <Navbar />
         <Outlet />
         <ScrollToTop />

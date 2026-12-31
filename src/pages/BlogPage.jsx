@@ -68,11 +68,11 @@ function BlogPage() {
       </Helmet>
       <div className="flex justify-center my-5 lg:py-8">
         <div className="flex items-center">
-          <span className="w-24 h-[2px] bg-slate-200"></span>
-          <span className="apple-glass-pill w-fit text-white p-2 px-5 text-2xl rounded-full">
+          <span className="w-14 sm:w-24 h-[2px] bg-slate-200"></span>
+          <span className="apple-glass-pill w-fit text-white p-2 px-4 sm:px-5 text-xl sm:text-2xl rounded-full">
             All Blog
           </span>
-          <span className="w-24 h-[2px] bg-slate-200"></span>
+          <span className="w-14 sm:w-24 h-[2px] bg-slate-200"></span>
         </div>
       </div>
 

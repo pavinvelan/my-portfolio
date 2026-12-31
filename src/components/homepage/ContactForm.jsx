@@ -113,7 +113,7 @@ function ContactForm() {
 
   return (
     <div>
-      <p className="font-semibold mb-5 text-slate-900 text-xl uppercase">Contact with me</p>
+      <p className="font-semibold mb-5 text-slate-900 text-lg sm:text-xl uppercase">Contact with me</p>
       <div className="relative max-w-3xl text-slate-900 rounded-2xl apple-glass p-4 lg:p-6">
         {/* Doctor Doom robot: arcane rift entry -> conjures Iron Throne -> sits regally */}
         <DoomThroneRobot />

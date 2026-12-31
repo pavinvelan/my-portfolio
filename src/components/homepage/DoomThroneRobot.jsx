@@ -240,7 +240,7 @@ function DoomThroneRobot() {
         onClick={handleReplayThrone}
         title={battleStage === 'victory' ? 'Click to summon Doctor Doom again' : undefined}
         aria-hidden="true"
-        className={`absolute left-[196px] sm:left-[206px] bottom-[calc(100%-1px)] z-20 w-[106px] sm:w-[130px] h-[149px] sm:h-[183px] select-none ${
+        className={`absolute right-2 sm:right-auto sm:left-[206px] bottom-[calc(100%-1px)] z-20 w-[96px] sm:w-[130px] h-[135px] sm:h-[183px] select-none ${
           battleStage === 'victory' ? 'cursor-pointer' : 'pointer-events-none'
         }`}
       >
@@ -255,12 +255,12 @@ function DoomThroneRobot() {
 
         {/* Challenge prompt badge sitting beside Doctor Doom once he reigns on the throne */}
         {phase === 'idle' && battleStage === 'none' && (
-          <div className="pointer-events-none absolute bottom-full left-1/2 -translate-x-1/2 mb-2 sm:bottom-[42%] sm:left-full sm:translate-x-0 sm:mb-0 sm:ml-3.5 z-30">
+          <div className="pointer-events-none absolute bottom-full right-0 mb-2 sm:bottom-[42%] sm:right-auto sm:left-full sm:mb-0 sm:ml-3.5 z-30">
             <motion.div
               initial={{ opacity: 0, y: 8, scale: 0.94 }}
               animate={{ opacity: 1, y: 0, scale: 1 }}
               transition={{ duration: 0.45, ease: [0.22, 1, 0.36, 1] }}
-              className="relative flex items-center gap-2 whitespace-nowrap rounded-full border border-emerald-400/50 bg-[#040d09]/95 px-3.5 py-1.5 text-[11px] sm:text-xs font-semibold tracking-wide text-emerald-100 shadow-[0_8px_24px_rgba(16,185,129,0.24)] backdrop-blur-sm"
+              className="relative flex items-center gap-2 whitespace-nowrap rounded-full border border-emerald-400/50 bg-[#040d09]/95 px-3 sm:px-3.5 py-1 sm:py-1.5 text-[10px] sm:text-xs font-semibold tracking-wide text-emerald-100 shadow-[0_8px_24px_rgba(16,185,129,0.24)] backdrop-blur-sm"
             >
               <span>Complete the contact form to beat Doom</span>
               <span

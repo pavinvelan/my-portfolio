@@ -126,7 +126,7 @@ function Navbar() {
               }
             }}
           >
-            <div className="relative h-[60px] w-[148px] sm:h-[68px] sm:w-[168px]">
+            <div className="relative h-[52px] w-[126px] sm:h-[68px] sm:w-[168px]">
               <NeonLogo
                 src="/pavin-logo-mask.png"
                 colors={["#ffc9f4","#ea6fe0","#d351b6","#a6f3fa","#6fd6f7","#5aaef0","#2b4bb8","#121646"]}
@@ -175,7 +175,7 @@ function Navbar() {
         </button>
 
         <ul
-          className={`mt-4 w-full flex-col items-start gap-1 rounded-xl border border-slate-200 bg-white p-3 text-sm shadow-lg transition-all duration-300 md:hidden ${
+          className={`mt-3 w-full flex-col items-start gap-1 rounded-2xl border border-white/80 bg-white/90 p-2.5 text-sm shadow-xl backdrop-blur-xl transition-all duration-300 md:hidden ${
             isMobileMenuOpen ? 'flex opacity-100' : 'hidden opacity-0'
           }`}
           id="navbar-default"

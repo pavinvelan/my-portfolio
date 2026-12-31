@@ -280,7 +280,7 @@ function createRenderer(canvas, items, refresh) {
     entry.metrics = [1, W / H, 1];
 
     const isStacked = ratio < 1.25;
-    const padX = Math.round(W * (isStacked ? 0.12 : 0.085));
+    const padX = Math.round(W * (isStacked ? 0.145 : 0.085));
     const padY = Math.round(H * (isStacked ? 0.08 : 0.13));
 
     ctx.textBaseline = 'top';
@@ -331,7 +331,7 @@ function createRenderer(canvas, items, refresh) {
       const pillH = Math.round(pillFont * 2.15);
       const gapX = Math.round(pillFont * 0.55);
       const gapY = Math.round(pillFont * 0.55);
-      const maxBottom = H - padY * 2.4;
+      const maxBottom = H - padY * 2.9;
 
       for (const tool of techList) {
         const tw = ctx.measureText(tool).width;

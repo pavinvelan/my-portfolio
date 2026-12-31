@@ -33,7 +33,7 @@ function ContactSection() {
   }, [])
 
   return (
-    <div id="contact" ref={sectionRef} className="my-12 lg:my-16 relative mt-36 lg:mt-44 text-slate-900">
+    <div id="contact" ref={sectionRef} className="my-12 lg:my-16 relative mt-48 sm:mt-40 lg:mt-44 text-slate-900">
       <div className="hidden lg:flex flex-col items-center absolute top-24 -right-8">
         <span className="apple-glass-pill w-fit text-white rotate-90 p-2 px-5 text-xl rounded-full">
           <DecryptedText text="CONTACT" animateOn="view" revealDirection="center" />
@@ -54,7 +54,7 @@ function ContactSection() {
                   size={36}
                 />
               </a>
-              <a href={`mailto:${personalData.email}`} className="text-slate-800 hover:underline transition-colors">
+              <a href={`mailto:${personalData.email}`} className="text-slate-800 hover:underline transition-colors break-all sm:break-normal min-w-0">
                 {personalData.email}
               </a>
             </p>

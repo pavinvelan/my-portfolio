@@ -24,16 +24,16 @@ function HeroSection() {
   }
 
   return (
-    <section className="relative flex flex-col items-center justify-between pt-4 pb-2 lg:pt-6 lg:pb-4">
+    <section className="relative flex flex-col items-center justify-between pt-2 pb-2 sm:pt-4 lg:pt-6 lg:pb-4">
 
-      <div className="grid grid-cols-1 items-start lg:grid-cols-2 lg:gap-12 gap-y-6 w-full">
+      <div className="grid grid-cols-1 items-start lg:grid-cols-2 lg:gap-12 gap-y-8 sm:gap-y-6 w-full">
         <div
           ref={heroLeftRef}
-          className="relative overflow-visible order-2 lg:order-1 flex flex-col items-start justify-center p-2 pb-4 md:pb-4 lg:pt-8"
+          className="relative overflow-visible order-2 lg:order-1 flex flex-col items-start justify-center px-1 pb-4 pt-6 sm:p-2 sm:pb-4 lg:pt-8"
         >
           <HeroRobot containerRef={heroLeftRef} helloRef={helloRef} nameRef={nameRef} />
 
-          <h1 className="text-3xl font-bold leading-10 text-slate-900 md:font-extrabold lg:text-[2.6rem] lg:leading-[3.5rem]">
+          <h1 className="text-[1.7rem] leading-9 font-bold text-slate-900 sm:text-3xl sm:leading-10 md:font-extrabold lg:text-[2.6rem] lg:leading-[3.5rem]">
             <span ref={helloRef} className="inline-block">
               <DecryptedText text="Hello," speed={60} animateOn="view" sequential={true} revealDirection="start" className="text-slate-900" />
             </span>
@@ -41,16 +41,16 @@ function HeroSection() {
             <DecryptedText text="This is" speed={60} animateOn="view" sequential={true} revealDirection="start" className="text-slate-900" />
           </h1>
 
-          <div ref={nameRef} className="my-2 py-3 w-full flex justify-start -ml-[0.1em]">
+          <div ref={nameRef} className="my-1 py-2 sm:my-2 sm:py-3 w-full flex justify-start sm:-ml-[0.1em]">
             <StrokeFill text={personalData.name} duration={3} />
           </div>
 
-          <p className="text-3xl font-bold leading-10 text-slate-900 md:font-extrabold lg:text-[2.6rem] lg:leading-[3.5rem]">
+          <p className="text-[1.55rem] leading-9 font-bold text-slate-900 sm:text-3xl sm:leading-10 md:font-extrabold lg:text-[2.6rem] lg:leading-[3.5rem]">
             <DecryptedText text={"I'm a Professional "} speed={50} animateOn="view" sequential={true} revealDirection="start" className="text-slate-900" />
             <DecryptedText text={personalData.designation} speed={40} animateOn="view" sequential={true} revealDirection="center" className="text-slate-500" />
           </p>
 
-          <div className="my-6 flex items-center gap-5">
+          <div className="my-5 sm:my-6 flex items-center gap-5">
             <a
               href={personalData.github}
               target="_blank"
@@ -89,12 +89,12 @@ function HeroSection() {
             </a>
           </div>
 
-          <div className="flex items-center gap-3">
+          <div className="flex flex-wrap items-center gap-3 w-full sm:w-auto">
             <CreepyButton
               href="#contact"
               onClick={scrollToContact}
               className="animate-neon-glow bg-slate-900 rounded-full transition-all duration-300 overflow-hidden"
-              coverClassName="px-3 text-xs md:px-8 py-3 md:py-4 bg-slate-900 rounded-full border-none text-center md:text-sm font-medium uppercase tracking-wider text-white no-underline transition-all duration-200 ease-out md:font-semibold flex items-center gap-2 lg:pr-10"
+              coverClassName="px-5 py-3 text-xs sm:px-7 md:px-8 md:py-4 bg-slate-900 rounded-full border-none text-center md:text-sm font-medium uppercase tracking-wider text-white no-underline transition-all duration-200 ease-out md:font-semibold flex items-center gap-2 lg:pr-10"
             >
               <span className="whitespace-nowrap">Contact me</span>
               <RiContactsFill size={16} />
@@ -106,7 +106,7 @@ function HeroSection() {
                 target="_blank"
                 rel="noopener noreferrer"
                 className="animate-neon-glow bg-slate-900 rounded-full transition-all duration-300 overflow-hidden"
-                coverClassName="px-3 text-xs md:px-8 py-3 md:py-4 bg-slate-900 rounded-full border-none text-center md:text-sm font-medium uppercase tracking-wider text-white no-underline transition-all duration-200 ease-out md:font-semibold flex items-center gap-2 lg:pr-10"
+                coverClassName="px-5 py-3 text-xs sm:px-7 md:px-8 md:py-4 bg-slate-900 rounded-full border-none text-center md:text-sm font-medium uppercase tracking-wider text-white no-underline transition-all duration-200 ease-out md:font-semibold flex items-center gap-2 lg:pr-10"
               >
                 <span className="whitespace-nowrap">Get Resume</span>
                 <MdDownload size={16} />

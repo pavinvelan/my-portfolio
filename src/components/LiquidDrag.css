@@ -254,13 +254,19 @@
   .liquid-drag__split-fallback {
     grid-template-columns: 1fr;
     gap: 1rem;
-    padding: 2rem 12%;
+    padding: 2rem 14%;
   }
 
   .liquid-drag__repo {
-    left: 12%;
-    bottom: 12.5%;
-    padding: 0.5rem 0.95rem;
-    font-size: 0.78rem;
+    left: 50%;
+    transform: translateX(-50%);
+    bottom: 10.5%;
+    padding: 0.5rem 1rem;
+    font-size: 0.76rem;
+    white-space: nowrap;
+  }
+
+  .liquid-drag__repo:hover {
+    transform: translate(-50%, -2px);
   }
 }

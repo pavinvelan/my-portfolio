@@ -22,6 +22,7 @@ const DOOM_SMOKE = [
 
 function AboutSection() {
   const [isFlipped, setIsFlipped] = useState(false)
+  const [cardDims, setCardDims] = useState({ width: 320, height: 420 })
   const [robotStage, setRobotStage] = useState('hidden') // 'hidden' | 'landing' | 'standing' | 'jumping' | 'sitting' | 'magic' | 'gone'
   const [aboutRevealed, setAboutRevealed] = useState(false)
   const aboutTextRef = useRef(null)
@@ -337,6 +338,18 @@ function AboutSection() {
     return () => io.disconnect()
   }, [])
 
+  useEffect(() => {
+    const updateCardDims = () => {
+      const w = window.innerWidth
+      if (w < 380) setCardDims({ width: 272, height: 358 })
+      else if (w < 440) setCardDims({ width: 296, height: 390 })
+      else setCardDims({ width: 320, height: 420 })
+    }
+    updateCardDims()
+    window.addEventListener('resize', updateCardDims)
+    return () => window.removeEventListener('resize', updateCardDims)
+  }, [])
+
   // Keep perched sitting robot glued to the Experiences pill on window resize
   useEffect(() => {
     if (robotStage !== 'sitting') return undefined
@@ -604,8 +617,8 @@ function AboutSection() {
               perspective={1100}
               stiffness={170}
               damping={20}
-              width={320}
-              height={420}
+              width={cardDims.width}
+              height={cardDims.height}
               radius={22}
               background="#1c1c1e"
               color="#f5f5f5"

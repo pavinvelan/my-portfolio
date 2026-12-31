@@ -91,11 +91,11 @@ function Experience() {
     <div id="experience" className="relative z-50 border-t my-8 lg:my-12 border-slate-200">
       <div className="flex justify-center mt-5 mb-2 lg:pt-6 lg:pb-2">
         <div className="flex items-center">
-          <span id="experiences-line-left" className="w-24 h-[2px] bg-slate-200"></span>
-          <span id="experiences-pill" className="apple-glass-pill w-fit text-white p-2 px-5 text-xl rounded-full">
+          <span id="experiences-line-left" className="w-12 sm:w-24 h-[2px] bg-slate-200"></span>
+          <span id="experiences-pill" className="apple-glass-pill w-fit text-white p-2 px-4 sm:px-5 text-lg sm:text-xl rounded-full">
             <DecryptedText text="Experiences" animateOn="view" revealDirection="center" />
           </span>
-          <span className="w-24 h-[2px] bg-slate-200"></span>
+          <span className="w-12 sm:w-24 h-[2px] bg-slate-200"></span>
         </div>
       </div>
 

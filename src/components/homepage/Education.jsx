@@ -31,13 +31,13 @@ function Education() {
 
       <div className="flex justify-center my-5 lg:py-8">
         <div className="flex items-center">
-          <span id="education-bar-left" className="relative w-36 sm:w-40 h-[2px] bg-slate-200 overflow-visible">
+          <span id="education-bar-left" className="relative w-14 sm:w-36 lg:w-40 h-[2px] bg-slate-200 overflow-visible">
             <EducationPullupRobot />
           </span>
-          <span className="apple-glass-pill relative z-10 w-fit text-white p-2 px-5 text-xl rounded-full">
+          <span className="apple-glass-pill relative z-10 w-fit text-white p-2 px-4 sm:px-5 text-lg sm:text-xl rounded-full">
             <DecryptedText text="Educations" animateOn="view" revealDirection="center" />
           </span>
-          <span className="w-36 sm:w-40 h-[2px] bg-slate-200"></span>
+          <span className="w-14 sm:w-36 lg:w-40 h-[2px] bg-slate-200"></span>
         </div>
       </div>
 
@@ -49,8 +49,8 @@ function Education() {
             </div>
           </div>
 
-          <div className="flex flex-col items-center w-full -mt-4 sm:-mt-8 lg:-mt-12">
-            <div className="w-full h-[420px] sm:h-[490px] lg:h-[520px]">
+          <div className="flex flex-col items-center w-full -mt-2 sm:-mt-8 lg:-mt-12">
+            <div className="w-full h-[330px] sm:h-[460px] lg:h-[520px]">
               <CardSwap
                 ref={cardSwapRef}
                 width={460}

@@ -332,8 +332,8 @@ export default function TerminalReplay({
           </div>
         </div>
 
-        <div className="relative z-10 overflow-x-auto px-5 lg:px-8 py-5 lg:py-7 min-h-[340px]">
-          <pre className="m-0 font-mono text-xs md:text-sm leading-relaxed">
+        <div className="relative z-10 overflow-x-auto px-3.5 sm:px-5 lg:px-8 py-4 sm:py-5 lg:py-7 min-h-[260px] sm:min-h-[340px]">
+          <pre className="m-0 font-mono text-[11px] sm:text-xs md:text-sm leading-relaxed">
             <code>
               {renderedLines.map((line) => (
                 <div key={line.key} className={line.visible ? 'whitespace-pre' : 'h-[1.625em]'}>
