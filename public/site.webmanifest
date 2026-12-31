@@ -1,0 +1,16 @@
+{
+  "name": "PAVINVELAN S K - Software Developer",
+  "short_name": "Pavinvelan",
+  "description": "Portfolio of PAVINVELAN S K, a Software Developer specializing in React.js, C#, ASP.NET Core, Clean Architecture, PostgreSQL, AI, and IoT.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#ffffff",
+  "theme_color": "#0f172a",
+  "icons": [
+    {
+      "src": "/favicon.png",
+      "sizes": "256x256",
+      "type": "image/png"
+    }
+  ]
+}

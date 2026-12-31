@@ -1,4 +1,5 @@
 import { useState, useEffect } from 'react'
+import { Helmet } from 'react-helmet-async'
 import { personalData } from '@/utils/data/personal-data'
 import BlogCard from '@/components/homepage/BlogCard'
 
@@ -57,6 +58,14 @@ function BlogPage() {
 
   return (
     <div className="py-8">
+      <Helmet>
+        <title>Blog | PAVINVELAN S K - Software Developer</title>
+        <meta
+          name="description"
+          content="Technical articles and posts by PAVINVELAN S K on software development, React, ASP.NET Core, AI, and IoT."
+        />
+        <link rel="canonical" href="https://pavinvelansk.netlify.app/blog" />
+      </Helmet>
       <div className="flex justify-center my-5 lg:py-8">
         <div className="flex items-center">
           <span className="w-24 h-[2px] bg-slate-200"></span>
