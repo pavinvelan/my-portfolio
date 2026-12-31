@@ -64,7 +64,7 @@ function BlogPage() {
           name="description"
           content="Technical articles and posts by PAVINVELAN S K on software development, React, ASP.NET Core, AI, and IoT."
         />
-        <link rel="canonical" href="https://pavinvelansk.netlify.app/blog" />
+        <link rel="canonical" href="https://pavinvelansk.onrender.com/blog" />
       </Helmet>
       <div className="flex justify-center my-5 lg:py-8">
         <div className="flex items-center">

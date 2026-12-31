@@ -14,14 +14,14 @@ function App() {
           name="description"
           content="Portfolio of PAVINVELAN S K, a Software Developer specializing in React.js, C#, ASP.NET Core, Clean Architecture, PostgreSQL, REST APIs, AI/LLM automation, and IoT."
         />
-        <link rel="canonical" href="https://pavinvelansk.netlify.app/" />
+        <link rel="canonical" href="https://pavinvelansk.onrender.com/" />
         <meta property="og:title" content="PAVINVELAN S K - Software Developer" />
         <meta
           property="og:description"
           content="Portfolio of PAVINVELAN S K — Software Developer building full-stack web apps, APIs, AI automation, and IoT solutions with React.js, C#, ASP.NET Core, and PostgreSQL."
         />
-        <meta property="og:url" content="https://pavinvelansk.netlify.app/" />
-        <meta property="og:image" content="https://pavinvelansk.netlify.app/og-image.png" />
+        <meta property="og:url" content="https://pavinvelansk.onrender.com/" />
+        <meta property="og:image" content="https://pavinvelansk.onrender.com/og-image.png" />
       </Helmet>
       <Routes>
         <Route path="/" element={<Layout />}>
