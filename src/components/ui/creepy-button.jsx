@@ -1,5 +1,5 @@
-"use client";;
-import React, { useRef, useState } from "react";
+"use client";
+import { useRef, useState } from "react";
 import { motion } from "framer-motion";
 import { cn } from "@/lib/utils";
 
@@ -8,6 +8,8 @@ export const CreepyButton = ({
     className,
     coverClassName,
     onClick,
+    href,
+    type = "button",
     ...props
 }) => {
     const eyesRef = useRef(null);
@@ -61,10 +63,13 @@ export const CreepyButton = ({
         transform: `translate(calc(-50% + ${eyeCoords.x * 50}%), calc(-50% + ${eyeCoords.y * 50}%))`,
     };
 
+    const Component = href ? "a" : "button";
+    const elementProps = href ? { href } : { type };
+
     return (
-        <button
+        <Component
             className={cn(
-                "relative rounded-full bg-black cursor-pointer outline-none select-none group tap-highlight-transparent",
+                "relative inline-block rounded-full bg-black cursor-pointer outline-none select-none group tap-highlight-transparent no-underline",
                 "focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:ring-[#00f0ff]",
                 className
             )}
@@ -77,6 +82,7 @@ export const CreepyButton = ({
             onMouseLeave={resetEyes}
             onFocus={() => setIsHovered(true)}
             onBlur={() => setIsHovered(false)}
+            {...elementProps}
             {...props}>
             {/* Eyes Container */}
             <span
@@ -135,7 +141,7 @@ export const CreepyButton = ({
                 className={cn("block opacity-0 flex flex-row items-center justify-center", coverClassName, "bg-transparent")}>
                 {children}
             </span>
-        </button>
+        </Component>
     );
 };
 

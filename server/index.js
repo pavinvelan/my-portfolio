@@ -9,9 +9,24 @@ dotenv.config()
 const app = express()
 const PORT = process.env.PORT || 5000
 
+const EMAIL_REGEX = /^[^\s@]+@[^\s@]+\.[^\s@]+$/
+
+function escapeHtml(value) {
+  return String(value)
+    .replace(/&/g, '&amp;')
+    .replace(/</g, '&lt;')
+    .replace(/>/g, '&gt;')
+    .replace(/"/g, '&quot;')
+    .replace(/'/g, '&#39;')
+}
+
+function sanitizeHeaderValue(value) {
+  return String(value).replace(/[\r\n]+/g, ' ').trim()
+}
+
 // Middleware
 app.use(cors())
-app.use(express.json())
+app.use(express.json({ limit: '64kb' }))
 
 // Default route
 app.get('/', (req, res) => {
@@ -41,23 +56,23 @@ async function sendTelegramMessage(token, chat_id, message) {
       text: message,
       chat_id,
     })
-    return res.data.ok
+    return Boolean(res.data?.ok)
   } catch (error) {
     console.error('Error sending Telegram message:', error.response?.data || error.message)
     return false
   }
 }
 
-// HTML email template
+// HTML email template (escapes all user-supplied values)
 const generateEmailTemplate = (name, email, userMessage) => `
   <div style="font-family: Arial, sans-serif; color: #333; padding: 20px; background-color: #f4f4f4;">
     <div style="max-width: 600px; margin: auto; background-color: #fff; padding: 20px; border-radius: 8px; box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);">
       <h2 style="color: #007BFF;">New Message Received</h2>
-      <p><strong>Name:</strong> ${name}</p>
-      <p><strong>Email:</strong> ${email}</p>
+      <p><strong>Name:</strong> ${escapeHtml(name)}</p>
+      <p><strong>Email:</strong> ${escapeHtml(email)}</p>
       <p><strong>Message:</strong></p>
-      <blockquote style="border-left: 4px solid #007BFF; padding-left: 10px; margin-left: 0;">
-        ${userMessage}
+      <blockquote style="border-left: 4px solid #007BFF; padding-left: 10px; margin-left: 0; white-space: pre-wrap;">
+        ${escapeHtml(userMessage)}
       </blockquote>
       <p style="font-size: 12px; color: #888;">Click reply to respond to the sender.</p>
     </div>
@@ -71,12 +86,12 @@ async function sendEmail(payload, message, transporter) {
   if (!transporter) return false
 
   const mailOptions = {
-    from: "Portfolio",
+    from: 'Portfolio',
     to: process.env.EMAIL_ADDRESS,
-    subject: `New Message From ${name}`,
+    subject: `New Message From ${sanitizeHeaderValue(name)}`,
     text: message,
     html: generateEmailTemplate(name, email, userMessage),
-    replyTo: email,
+    replyTo: sanitizeHeaderValue(email),
   }
 
   try {
@@ -91,33 +106,56 @@ async function sendEmail(payload, message, transporter) {
 // Contact API endpoint
 app.post('/api/contact', async (req, res) => {
   try {
-    const payload = req.body
-    const { name, email, message: userMessage } = payload
+    const rawName = typeof req.body?.name === 'string' ? req.body.name.trim() : ''
+    const rawEmail = typeof req.body?.email === 'string' ? req.body.email.trim() : ''
+    const rawMessage = typeof req.body?.message === 'string' ? req.body.message.trim() : ''
+
+    if (!rawName || !rawEmail || !rawMessage) {
+      return res.status(400).json({
+        success: false,
+        message: 'Name, email, and message are required.',
+      })
+    }
+
+    if (!EMAIL_REGEX.test(rawEmail)) {
+      return res.status(400).json({
+        success: false,
+        message: 'Please provide a valid email address.',
+      })
+    }
+
+    if (rawName.length > 100 || rawEmail.length > 100 || rawMessage.length > 500) {
+      return res.status(400).json({
+        success: false,
+        message: 'Input exceeds maximum allowed length.',
+      })
+    }
+
     const token = process.env.TELEGRAM_BOT_TOKEN
     const chat_id = process.env.TELEGRAM_CHAT_ID
+    const hasTelegram = Boolean(token && chat_id)
 
-    // Build message
-    const message = `New message from ${name}\n\nEmail: ${email}\n\nMessage:\n\n${userMessage}\n\n`
+    const transporter = createTransporter()
+    const hasEmail = Boolean(transporter)
 
-    // Try Telegram if configured
-    let telegramSuccess = true
-    if (token && chat_id) {
+    if (!hasTelegram && !hasEmail) {
+      return res.status(500).json({
+        success: false,
+        message: 'Contact form not configured. Please set up email or Telegram credentials.',
+      })
+    }
+
+    const payload = { name: rawName, email: rawEmail, message: rawMessage }
+    const message = `New message from ${rawName}\n\nEmail: ${rawEmail}\n\nMessage:\n\n${rawMessage}\n\n`
+
+    let telegramSuccess = false
+    if (hasTelegram) {
       telegramSuccess = await sendTelegramMessage(token, chat_id, message)
     }
 
-    // Try Email if configured
-    const transporter = createTransporter()
-    let emailSuccess = true
-    if (transporter) {
+    let emailSuccess = false
+    if (hasEmail) {
       emailSuccess = await sendEmail(payload, message, transporter)
-    } else {
-      // If neither Telegram nor Email is configured, return helpful error
-      if (!token || !chat_id) {
-        return res.status(500).json({
-          success: false,
-          message: 'Contact form not configured. Please set up email or Telegram credentials.',
-        })
-      }
     }
 
     if (telegramSuccess || emailSuccess) {
@@ -125,12 +163,12 @@ app.post('/api/contact', async (req, res) => {
         success: true,
         message: 'Message sent successfully!',
       })
-    } else {
-      return res.status(500).json({
-        success: false,
-        message: 'Failed to send message. Please try again later.',
-      })
     }
+
+    return res.status(500).json({
+      success: false,
+      message: 'Failed to send message. Please try again later.',
+    })
   } catch (error) {
     console.error('Contact API Error:', error)
     return res.status(500).json({

@@ -3,10 +3,12 @@ services:
     build:
       context: .
       dockerfile: Dockerfile
+      args:
+        VITE_WEB3FORMS_KEY: ${VITE_WEB3FORMS_KEY}
+        VITE_GTM_ID: ${VITE_GTM_ID}
+        VITE_API_URL: ${VITE_API_URL}
     ports:
       - "80:80"
-    environment:
-      - VITE_WEB3FORMS_KEY=${VITE_WEB3FORMS_KEY}
     depends_on:
       - backend
 

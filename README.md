@@ -1,6 +1,6 @@
 # Developer Portfolio - React Vite Version
 
-A modern developer portfolio built with React and Vite.
+A modern developer portfolio built with React and Vite, converted from the original Next.js version.
 
 ## 🚀 Features
 
@@ -154,3 +154,17 @@ TELEGRAM_CHAT_ID=your_telegram_chat_id
 ## 📄 License
 
 This project is open source and available under the MIT License.
+
+## Original SilkLoop background
+
+The layout now uses `src/components/SilkLoop.jsx` and `SilkLoop.css`, a procedural Three.js/GLSL particle ribbon. The original uploaded GrainMass file remains in the source as an unused backup; it is not imported by the layout. No React Bits registry or paid license is required. Existing Three.js dependency is reused.
+
+Run `npm ci` and `npm run dev`. Edit the SilkLoop props in `src/components/Layout.jsx` to adjust color, movement, size and particle density. The fixed background is deliberately translucent on desktop and mobile to keep portfolio text legible. Pointer effects are passive so controls remain accessible. A CSS fallback displays if WebGL is unavailable.
+
+### SilkLoop V2
+
+The background uses a softly shaded procedural coverage layer beneath fine GPU particles to reduce visible gaps. The coverage fades as grains disperse during pointer or click interaction. Customize `surfaceOpacity` (0–1) in `src/components/Layout.jsx` to adjust its density. The desktop and mobile background opacity is intentionally different for text readability.
+
+### SilkLoop V3
+
+The desktop loop is 12% larger, with a portrait-screen clearance adjustment. The shader tightens grain dispersion and gradually tapers edge particle opacity to preserve a finer, softer contour. Hover dispersal is gentler while click/tap expansion is preserved.

@@ -1,7 +1,7 @@
 export const experiences = [
   {
     id: 1,
-    title: 'Software Developer Trainee',
+    title: 'Software Developer',
     company: "NavaNala Technologies Pvt. Ltd., Perundurai, Erode, Tamil Nadu",
     duration: "(Jul 2026 – Present)",
     description: "Developing full-stack web applications using React.js, C# and ASP.NET Core. Implementing backend applications using Clean Architecture and MVC patterns, integrating RESTful APIs between React.js and ASP.NET Core, and working with Entity Framework Core for database operations."

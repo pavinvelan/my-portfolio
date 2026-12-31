@@ -1,5 +1,5 @@
 "use client";
-import React, { useEffect, useRef } from 'react';
+import { useEffect, useRef } from 'react';
 import { Renderer, Geometry, Program, Mesh, Vec2, Color } from 'ogl';
 
 const VERTEX_SHADER = `
@@ -13,11 +13,10 @@ const VERTEX_SHADER = `
 `;
 
 const FRAGMENT_SHADER = `
-  precision highp float;
+  precision mediump float;
 
   uniform float uTime;
   uniform vec2 uResolution;
-  uniform vec2 uMouse;
   uniform vec3 uBaseColor;
   uniform vec3 uVaporColor;
   uniform float uSpeed;
@@ -50,58 +49,79 @@ const FRAGMENT_SHADER = `
 
   void main() {
     vec2 uv = vUv;
-    float ratio = uResolution.x / uResolution.y;
+    float ratio = uResolution.x / max(uResolution.y, 1.0);
     vec2 pos = vec2(uv.x * ratio, uv.y);
 
     float t = uTime * uSpeed * 0.2;
 
     // --- SMOKY SWIRL MATH ---
     float angle = snoise(pos * 0.5 + t) * uSwirl;
-    mat2 rotation = mat2(cos(angle), -sin(angle), sin(angle), cos(angle));
-    vec2 warpedPos = pos * rotation;
+    float ca = cos(angle);
+    float sa = sin(angle);
+    vec2 warpedPos = pos * mat2(ca, -sa, sa, ca);
 
     // --- MULTI-LAYERED SMOKE ---
     float n1 = snoise(warpedPos - t);
     float n2 = snoise(warpedPos * 2.1 + n1 + (t * 0.5));
     float n3 = snoise(warpedPos * 4.0 - n2);
 
-    // --- EROSION EFFECT ---
-    float smokeMask = smoothstep(0.05, 0.55, n2 * n3);
-    
-    // Fade top and bottom
-    smokeMask *= smoothstep(0.0, 0.4, uv.y) * smoothstep(1.0, 0.6, uv.y);
+    // --- EROSION / SILK FOLD MASK ---
+    float folds = smoothstep(-0.08, 0.48, n2 * n3);
+    float drift = smoothstep(-0.4, 0.6, n1) * 0.3;
+    float smokeMask = clamp(folds + drift, 0.0, 1.0);
 
-    // Set to a medium mix factor for balanced visibility
-    vec3 color = mix(uBaseColor, uVaporColor * 0.7, smokeMask);
+    // Gentle fade at top and bottom edges
+    smokeMask *= 0.65 + 0.35 * (smoothstep(0.0, 0.22, uv.y) * smoothstep(1.0, 0.78, uv.y));
 
-    // --- THE "SILVER" GLINT ---
-    float spec = pow(max(0.0, n2 * n3), 4.0) * uIntensity;
-    color += spec * vec3(0.9, 0.95, 1.0); // Icy Silver highlights
+    // --- RICHER SILKY SHADE ---
+    vec3 color = mix(uBaseColor, uVaporColor, smokeMask * 0.58);
 
-    // Add film grain for a cinematic "carbon" texture
-    float grain = fract(sin(dot(uv, vec2(12.9898, 78.233))) * 43758.5453) * 0.04;
+    // --- CREST HIGHLIGHT (separate from shadow folds for silky depth) ---
+    float sheen = pow(max(0.0, n2 * -n3), 3.0) * uIntensity * 0.3;
+    color = mix(color, vec3(0.98, 0.99, 1.0), clamp(sheen, 0.0, 0.55));
+
+    // Subtle film grain for tactile texture
+    float grain = (fract(sin(dot(uv, vec2(12.9898, 78.233))) * 43758.5453) - 0.5) * 0.015;
     color += grain;
 
     gl_FragColor = vec4(color, 1.0);
   }
 `;
 
+// Render the soft silk shader at half resolution and ~30fps for smooth low-GPU playback
+const RENDER_SCALE = 0.5;
+const TARGET_FRAME_MS = 1000 / 30;
+
 const CarbonVapor = ({
-    baseColor = "#050505",
-    vaporColor = "#666666", // Medium gray
+    baseColor = "#eef2f6",
+    vaporColor = "#64748b",
     speed = 0.5,
     swirl = 2.0,
-    intensity = 1.7, // Medium intensity
+    intensity = 1.2,
 }) => {
     const containerRef = useRef(null);
-    const mousePos = useRef(new Vec2(0.5, 0.5));
-    const targetMouse = useRef(new Vec2(0.5, 0.5));
 
     useEffect(() => {
-        if (!containerRef.current) return;
-        const renderer = new Renderer({ alpha: true, antialias: true });
+        const container = containerRef.current;
+        if (!container) return;
+
+        let renderer;
+        try {
+            renderer = new Renderer({
+                alpha: false,
+                antialias: false,
+                dpr: RENDER_SCALE,
+                powerPreference: 'low-power',
+            });
+        } catch {
+            return;
+        }
+
         const gl = renderer.gl;
-        containerRef.current.appendChild(gl.canvas);
+        gl.canvas.style.width = '100%';
+        gl.canvas.style.height = '100%';
+        gl.canvas.style.display = 'block';
+        container.appendChild(gl.canvas);
 
         const geometry = new Geometry(gl, {
             position: { size: 2, data: new Float32Array([-1, -1, 3, -1, -1, 3]) },
@@ -113,8 +133,7 @@ const CarbonVapor = ({
             fragment: FRAGMENT_SHADER,
             uniforms: {
                 uTime: { value: 0 },
-                uResolution: { value: new Vec2() },
-                uMouse: { value: mousePos.current },
+                uResolution: { value: new Vec2(window.innerWidth, window.innerHeight) },
                 uBaseColor: { value: new Color(baseColor) },
                 uVaporColor: { value: new Color(vaporColor) },
                 uSpeed: { value: speed },
@@ -125,37 +144,78 @@ const CarbonVapor = ({
 
         const mesh = new Mesh(gl, { geometry, program });
 
-        const resize = () => {
-            renderer.setSize(window.innerWidth, window.innerHeight);
-            program.uniforms.uResolution.value.set(window.innerWidth, window.innerHeight);
-        };
-        window.addEventListener('resize', resize);
-        resize();
-
-        const onMouseMove = (e) => {
-            targetMouse.current.set(e.clientX / window.innerWidth, 1.0 - e.clientY / window.innerHeight);
-        };
-        window.addEventListener('mousemove', onMouseMove);
-
-        let requestId;
-        const update = (t) => {
-            requestId = requestAnimationFrame(update);
-            mousePos.current.lerp(targetMouse.current, 0.05);
-            program.uniforms.uTime.value = t * 0.001;
+        const renderFrame = (timeSec) => {
+            program.uniforms.uTime.value = timeSec;
             renderer.render({ scene: mesh });
         };
+
+        const resize = () => {
+            const w = window.innerWidth;
+            const h = window.innerHeight;
+            renderer.setSize(w, h);
+            gl.canvas.style.width = '100%';
+            gl.canvas.style.height = '100%';
+            program.uniforms.uResolution.value.set(w, h);
+            renderFrame(program.uniforms.uTime.value);
+        };
+        window.addEventListener('resize', resize, { passive: true });
+        resize();
+
+        const prefersReducedMotion = window.matchMedia?.('(prefers-reduced-motion: reduce)')?.matches;
+        if (prefersReducedMotion) {
+            renderFrame(0);
+            return () => {
+                window.removeEventListener('resize', resize);
+                gl.getExtension('WEBGL_lose_context')?.loseContext();
+                if (container.contains(gl.canvas)) container.removeChild(gl.canvas);
+            };
+        }
+
+        let requestId = null;
+        let lastFrameTs = 0;
+
+        const update = (t) => {
+            if (document.hidden) {
+                requestId = null;
+                return;
+            }
+            requestId = requestAnimationFrame(update);
+            if (t - lastFrameTs < TARGET_FRAME_MS) return;
+            lastFrameTs = t;
+            renderFrame(t * 0.001);
+        };
+
+        const onVisibilityChange = () => {
+            if (document.hidden) {
+                if (requestId !== null) {
+                    cancelAnimationFrame(requestId);
+                    requestId = null;
+                }
+            } else if (requestId === null) {
+                lastFrameTs = 0;
+                requestId = requestAnimationFrame(update);
+            }
+        };
+
+        document.addEventListener('visibilitychange', onVisibilityChange);
         requestId = requestAnimationFrame(update);
 
         return () => {
             window.removeEventListener('resize', resize);
-            window.removeEventListener('mousemove', onMouseMove);
-            cancelAnimationFrame(requestId);
+            document.removeEventListener('visibilitychange', onVisibilityChange);
+            if (requestId !== null) cancelAnimationFrame(requestId);
             gl.getExtension('WEBGL_lose_context')?.loseContext();
-            if (containerRef.current?.contains(gl.canvas)) containerRef.current.removeChild(gl.canvas);
+            if (container.contains(gl.canvas)) container.removeChild(gl.canvas);
         };
     }, [baseColor, vaporColor, speed, swirl, intensity]);
 
-    return <div ref={containerRef} className="fixed inset-0 w-full h-full pointer-events-none -z-10" />;
+    return (
+        <div
+            ref={containerRef}
+            className="fixed inset-0 w-full h-full pointer-events-none -z-10"
+            style={{ backgroundColor: baseColor, contain: 'strict' }}
+        />
+    );
 };
 
 export default CarbonVapor;

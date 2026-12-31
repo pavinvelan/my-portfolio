@@ -4,8 +4,6 @@ import { gsap } from 'gsap';
 import './PillNav.css';
 
 const PillNav = ({
-  logo,
-  logoAlt = 'Logo',
   items,
   activeHref,
   className = '',
@@ -15,6 +13,7 @@ const PillNav = ({
   hoveredPillTextColor = '#060010',
   pillTextColor,
   onMobileMenuClick,
+  onItemClick,
   initialLoadAnimation = true
 }) => {
   const resolvedPillTextColor = pillTextColor ?? baseColor;
@@ -22,15 +21,15 @@ const PillNav = ({
   const circleRefs = useRef([]);
   const tlRefs = useRef([]);
   const activeTweenRefs = useRef([]);
-  const logoImgRef = useRef(null);
-  const logoTweenRef = useRef(null);
   const hamburgerRef = useRef(null);
   const mobileMenuRef = useRef(null);
   const navItemsRef = useRef(null);
   const logoRef = useRef(null);
 
   useEffect(() => {
+    let isMounted = true;
     const layout = () => {
+      if (!isMounted) return;
       circleRefs.current.forEach(circle => {
         if (!circle?.parentElement) return;
 
@@ -116,7 +115,15 @@ const PillNav = ({
       }
     }
 
-    return () => window.removeEventListener('resize', onResize);
+    const timelines = tlRefs.current;
+    const activeTweens = activeTweenRefs.current;
+
+    return () => {
+      isMounted = false;
+      window.removeEventListener('resize', onResize);
+      timelines.forEach(tl => tl?.kill());
+      activeTweens.forEach(tw => tw?.kill());
+    };
   }, [items, ease, initialLoadAnimation]);
 
   const handleEnter = i => {
@@ -141,21 +148,7 @@ const PillNav = ({
     });
   };
 
-  const handleLogoEnter = () => {
-    const img = logoImgRef.current;
-    if (!img) return;
-    logoTweenRef.current?.kill();
-    gsap.set(img, { rotate: 0 });
-    logoTweenRef.current = gsap.to(img, {
-      rotate: 360,
-      duration: 0.2,
-      ease,
-      overwrite: 'auto'
-    });
-  };
-
-  const toggleMobileMenu = () => {
-    const newState = !isMobileMenuOpen;
+  const setMobileMenuState = newState => {
     setIsMobileMenuOpen(newState);
 
     const hamburger = hamburgerRef.current;
@@ -201,7 +194,10 @@ const PillNav = ({
         });
       }
     }
+  };
 
+  const toggleMobileMenu = () => {
+    setMobileMenuState(!isMobileMenuOpen);
     onMobileMenuClick?.();
   };
 
@@ -237,6 +233,7 @@ const PillNav = ({
                     aria-label={item.ariaLabel || item.label}
                     onMouseEnter={() => handleEnter(i)}
                     onMouseLeave={() => handleLeave(i)}
+                    onClick={e => onItemClick?.(e, item)}
                   >
                     <span
                       className="hover-circle"
@@ -260,6 +257,7 @@ const PillNav = ({
                     aria-label={item.ariaLabel || item.label}
                     onMouseEnter={() => handleEnter(i)}
                     onMouseLeave={() => handleLeave(i)}
+                    onClick={e => onItemClick?.(e, item)}
                   >
                     <span
                       className="hover-circle"
@@ -282,9 +280,11 @@ const PillNav = ({
         </div>
 
         <button
+          type="button"
           className="mobile-menu-button mobile-only"
           onClick={toggleMobileMenu}
           aria-label="Toggle menu"
+          aria-expanded={isMobileMenuOpen}
           ref={hamburgerRef}
         >
           <span className="hamburger-line" />
@@ -300,7 +300,10 @@ const PillNav = ({
                 <Link
                   to={item.href}
                   className={`mobile-menu-link${activeHref === item.href ? ' is-active' : ''}`}
-                  onClick={() => setIsMobileMenuOpen(false)}
+                  onClick={e => {
+                    setMobileMenuState(false);
+                    onItemClick?.(e, item);
+                  }}
                 >
                   {item.label}
                 </Link>
@@ -308,7 +311,10 @@ const PillNav = ({
                 <a
                   href={item.href}
                   className={`mobile-menu-link${activeHref === item.href ? ' is-active' : ''}`}
-                  onClick={() => setIsMobileMenuOpen(false)}
+                  onClick={e => {
+                    setMobileMenuState(false);
+                    onItemClick?.(e, item);
+                  }}
                 >
                   {item.label}
                 </a>

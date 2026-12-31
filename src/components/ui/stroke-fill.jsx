@@ -1,4 +1,3 @@
-import React from "react";
 import { motion } from "framer-motion";
 
 export const StrokeFill = ({
@@ -14,9 +13,9 @@ export const StrokeFill = ({
                     textAnchor="start"
                     dominantBaseline="middle"
                     strokeWidth="1.5"
-                    className="font-[900] text-7xl uppercase tracking-widest stroke-[#00F0FF] fill-transparent"
+                    className="font-[900] text-7xl uppercase tracking-widest stroke-[#0f172a] fill-transparent"
                     initial={{ strokeDasharray: 1000, strokeDashoffset: 1000 }}
-                    animate={{ strokeDashoffset: 0, fill: "#00F0FF" }}
+                    animate={{ strokeDashoffset: 0, fill: "#0f172a" }}
                     transition={{
                         duration,
                         ease: "easeInOut",

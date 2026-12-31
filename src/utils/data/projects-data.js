@@ -4,7 +4,7 @@ export const projectsData = [
     name: 'Vehicle Underbody & Blindspot Monitoring',
     description: "Designed a driver safety system using wide-angle cameras and sensors for blind spot and underbody detection.",
     tools: ['Wide-angle Cameras', 'Deep Learning', 'Edge Display Technology', 'IoT'],
-    code: '',
+    code: 'https://github.com/pavinvelan/Automatefd-Vehicle-Underbody-Monitoring-System',
     demo: '',
   },
   {
@@ -20,7 +20,7 @@ export const projectsData = [
     name: 'Poultry Automation and Monitoring System',
     description: 'Developed an IoT-based poultry farm automation system with real-time monitoring and control. Built a cross-platform mobile app using Flutter and a web dashboard with React Vite, integrated with PostgreSQL database for data management and Raspberry Pi for hardware control.',
     tools: ['IoT', 'Flutter App', 'React Vite', 'PostgreSQL', 'Sensors', 'Microcontrollers'],
-    code: '',
+    code: 'https://github.com/pavinvelan/poultry_automation',
     demo: '',
   },
   {
@@ -28,7 +28,7 @@ export const projectsData = [
     name: 'SVT Traders Order Management App',
     description: 'Created a comprehensive order management mobile application for traders using Flutter and Dart. Integrated Firebase for real-time data synchronization, authentication, and cloud storage to streamline order processing and inventory tracking.',
     tools: ['Flutter', 'Dart', 'Firebase'],
-    code: '',
+    code: 'https://github.com/pavinvelan/SVT-app',
     demo: '',
   },
   {
@@ -36,7 +36,7 @@ export const projectsData = [
     name: 'Smart Voting System',
     description: 'Developed a secure and automated smart voting system using facial recognition technology to authenticate voters. The system integrates advanced biometrics to replace traditional ID-based methods, ensuring high security and preventing fraudulent voting.',
     tools: ['Python', 'Face Recognition', 'OpenCV', 'SQLite'],
-    code: '',
+    code: 'https://github.com/pavinvelan/smart_voting_system',
     demo: '',
   },
   {
@@ -44,7 +44,31 @@ export const projectsData = [
     name: 'Construction Website',
     description: 'Built a modern, responsive website for a construction company to feature their portfolio and services. The site features a CMS-like backend for easy project management and utilizes a sleek UI for improved client engagement.',
     tools: ['React', 'Node.js', 'MongoDB', 'Tailwind CSS', 'Express'],
-    code: '',
+    code: 'https://github.com/pavinvelan/construction-website',
+    demo: '',
+  },
+  {
+    id: 7,
+    name: 'AI Customer Support',
+    description: 'An intelligent AI-powered customer support automation platform developed using ASP.NET Core, n8n, and PostgreSQL. The system provides real-time customer assistance, automated ticket management, sentiment analysis, intent recognition, and RAG-based knowledge retrieval. It automatically resolves common customer queries, escalates complex issues to human agents, and streamlines support workflows to improve operational efficiency and customer satisfaction.',
+    tools: ['C#', 'ASP.NET Core Web API', 'PostgreSQL 17', 'Npgsql', 'n8n', 'LLM', 'AI Agents', 'RAG', 'REST API'],
+    code: 'https://github.com/pavinvelan/AI_Customer_support',
+    demo: '',
+  },
+  {
+    id: 8,
+    name: 'StockCore – Inventory & POS Management System',
+    description: 'A full-stack inventory and Point-of-Sale (POS) management system designed to streamline stock management, billing, sales tracking, and supplier operations. It features interactive dashboards, automated stock updates, low-stock alerts, JWT-based authentication, and comprehensive financial reports. The system also integrates a Python-based data simulator to generate realistic sales transactions and procurement activities in real time.',
+    tools: ['React 19', 'Vite', 'Tailwind CSS v4', 'C#', 'ASP.NET Core Web API', 'PostgreSQL', 'Clean Architecture', 'REST API', 'Python', 'Recharts'],
+    code: 'https://github.com/pavinvelan/Stockcore',
+    demo: '',
+  },
+  {
+    id: 9,
+    name: 'Smart Energy Intelligence – AI-Powered Industrial IoT Platform',
+    description: 'An AI-powered industrial energy intelligence platform designed for smart manufacturing and real-time CNC machine monitoring. The system provides energy consumption analytics, peak demand forecasting, power quality diagnostics, predictive maintenance, and carbon footprint tracking. It integrates a local LLM-powered operations assistant, interactive dashboards, and automated shift reporting to improve energy efficiency and industrial operational performance.',
+    tools: ['React', 'TypeScript', 'Tailwind CSS', 'Shadcn UI', 'Node.js', 'Express.js', 'PostgreSQL', 'Ollama', 'LLM', 'Industrial IoT', 'Recharts', 'JWT', 'REST API'],
+    code: 'https://github.com/pavinvelan/Smart-Energy-Intelligence',
     demo: '',
   }
 ]

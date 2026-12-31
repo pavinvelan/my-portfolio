@@ -3,18 +3,13 @@
 @tailwind utilities;
 
 :root {
-  --foreground-rgb: rgb(211, 216, 232);
-}
-
-@media (prefers-color-scheme: dark) {
-  :root {
-    --foreground-rgb: 255, 255, 255;
-  }
+  --foreground-rgb: 15, 23, 42;
 }
 
 body {
   color: rgb(var(--foreground-rgb));
-  background-color: #000000;
+  background-color: #ffffff;
+  overflow-x: clip;
 }
 
 #sticky-card-1 {
@@ -51,35 +46,231 @@ body {
 }
 
 ::-webkit-scrollbar-track {
-  background: #000000;
+  background: #f1f5f9;
 }
 
 ::-webkit-scrollbar-thumb {
-  background: #222222;
+  background: #cbd5e1;
   border-radius: 4px;
 }
 
 ::-webkit-scrollbar-thumb:hover {
-  background: #00F0FF;
+  background: #0f172a;
 }
 
 /* Selection styling */
 ::selection {
-  background: #00F0FF;
-  color: #000000;
+  background: #0f172a;
+  color: #ffffff;
 }
 
 @keyframes neon-pulse {
   0% {
-    box-shadow: 0 0 5px rgba(168, 85, 247, 0.5), 0 0 10px rgba(168, 85, 247, 0.5), 0 0 20px rgba(0, 240, 255, 0.5), 0 0 40px rgba(0, 240, 255, 0.5);
+    box-shadow: 0 4px 16px rgba(15, 23, 42, 0.14);
   }
   100% {
-    box-shadow: 0 0 2px rgba(168, 85, 247, 0.2), 0 0 5px rgba(168, 85, 247, 0.2), 0 0 10px rgba(0, 240, 255, 0.2), 0 0 20px rgba(0, 240, 255, 0.2);
+    box-shadow: 0 2px 8px rgba(15, 23, 42, 0.08);
   }
 }
 
 .animate-neon-glow {
-  animation: neon-pulse 1.5s infinite alternate ease-in-out;
+  box-shadow: 0 6px 20px rgba(15, 23, 42, 0.16);
+}
+
+/* Clean light glass surface utilities */
+.apple-glass {
+  background: linear-gradient(
+    135deg,
+    rgba(255, 255, 255, 0.92) 0%,
+    rgba(248, 250, 252, 0.85) 55%,
+    rgba(241, 245, 249, 0.88) 100%
+  );
+  border: 1px solid rgba(15, 23, 42, 0.1);
+  box-shadow:
+    inset 0 1px 0 0 rgba(255, 255, 255, 0.95),
+    0 10px 30px rgba(15, 23, 42, 0.07);
+}
+
+.apple-glass-soft {
+  background: linear-gradient(
+    135deg,
+    rgba(255, 255, 255, 0.94) 0%,
+    rgba(248, 250, 252, 0.9) 100%
+  );
+  border: 1px solid rgba(15, 23, 42, 0.1);
+  box-shadow:
+    inset 0 1px 0 0 rgba(255, 255, 255, 0.95),
+    0 6px 18px rgba(15, 23, 42, 0.06);
+}
+
+.skill-glass-card {
+  position: relative;
+  overflow: hidden;
+  background: linear-gradient(
+    145deg,
+    rgba(255, 255, 255, 0.36) 0%,
+    rgba(255, 255, 255, 0.14) 50%,
+    rgba(255, 255, 255, 0.24) 100%
+  );
+  backdrop-filter: blur(20px) saturate(185%);
+  -webkit-backdrop-filter: blur(20px) saturate(185%);
+  border: 1px solid rgba(255, 255, 255, 0.72);
+  box-shadow:
+    0 14px 36px -14px rgba(15, 23, 42, 0.14),
+    0 4px 14px -4px rgba(82, 39, 255, 0.08),
+    0 0 0 1px rgba(15, 23, 42, 0.06),
+    inset 0 1.5px 0 rgba(255, 255, 255, 0.92),
+    inset 0 -1px 0 rgba(255, 255, 255, 0.42),
+    inset 1.5px 0 0 rgba(255, 255, 255, 0.65),
+    inset -1px 0 0 rgba(255, 255, 255, 0.35);
+}
+
+.skill-glass-card::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  pointer-events: none;
+  background: linear-gradient(
+    130deg,
+    rgba(255, 255, 255, 0.52) 0%,
+    rgba(255, 255, 255, 0.14) 34%,
+    rgba(255, 255, 255, 0) 60%
+  );
+}
+
+.skill-glass-card:hover {
+  background: linear-gradient(
+    145deg,
+    rgba(255, 255, 255, 0.46) 0%,
+    rgba(255, 255, 255, 0.2) 50%,
+    rgba(255, 255, 255, 0.3) 100%
+  );
+  border-color: rgba(255, 255, 255, 0.92);
+  box-shadow:
+    0 20px 44px -14px rgba(15, 23, 42, 0.18),
+    0 6px 18px -4px rgba(82, 39, 255, 0.12),
+    0 0 0 1px rgba(15, 23, 42, 0.08),
+    inset 0 1.5px 0 rgba(255, 255, 255, 0.98),
+    inset 0 -1px 0 rgba(255, 255, 255, 0.52),
+    inset 1.5px 0 0 rgba(255, 255, 255, 0.78),
+    inset -1px 0 0 rgba(255, 255, 255, 0.45);
+}
+
+.skill-glass-icon {
+  background: linear-gradient(
+    145deg,
+    rgba(255, 255, 255, 0.62) 0%,
+    rgba(255, 255, 255, 0.3) 100%
+  );
+  border: 1px solid rgba(255, 255, 255, 0.8);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.95),
+    0 4px 12px rgba(15, 23, 42, 0.08);
+}
+
+.apple-glass-pill {
+  background: linear-gradient(
+    180deg,
+    rgba(15, 23, 42, 0.96) 0%,
+    rgba(30, 41, 59, 0.96) 100%
+  );
+  border: 1px solid rgba(15, 23, 42, 0.14);
+  box-shadow: 0 6px 16px rgba(15, 23, 42, 0.12);
+}
+
+.apple-glass-input {
+  background: #ffffff;
+  border: 1px solid rgba(15, 23, 42, 0.16);
+  color: #0f172a;
+}
+
+.apple-glass-input:focus {
+  background: #ffffff;
+  border-color: #0f172a;
+}
+
+/* Native GPU compositor scroll-reveal classes (zero main-thread JS jitter) */
+.reveal-left,
+.reveal-right {
+  opacity: 0;
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+  transition:
+    transform 0.75s cubic-bezier(0.22, 1, 0.36, 1),
+    opacity 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.reveal-left {
+  transform: translate3d(-48px, 0, 0);
+}
+
+.reveal-right {
+  transform: translate3d(48px, 0, 0);
+}
+
+.reveal-visible .reveal-left,
+.reveal-visible .reveal-right,
+.reveal-left.reveal-visible,
+.reveal-right.reveal-visible {
+  opacity: 1;
+  transform: translate3d(0, 0, 0);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .reveal-left,
+  .reveal-right {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+}
+
+/* Doctor Doom contact robot subtle signaling & emerald fingertip pulse */
+.doom-contact-robot {
+  transform-origin: 48% 96%;
+  animation: doom-signal-bob 2.6s ease-in-out infinite;
+}
+
+.doom-finger-pulse {
+  animation: doom-emerald-ring 1.8s ease-out infinite;
+}
+
+@keyframes doom-signal-bob {
+  0%, 100% {
+    transform: rotate(0deg) translateY(0px);
+  }
+  45% {
+    transform: rotate(2.6deg) translateY(-2px);
+  }
+  60% {
+    transform: rotate(0.6deg) translateY(1px);
+  }
+  75% {
+    transform: rotate(2.4deg) translateY(-1px);
+  }
+}
+
+@keyframes doom-emerald-ring {
+  0% {
+    transform: scale(0.65);
+    opacity: 0.95;
+  }
+  70% {
+    transform: scale(1.7);
+    opacity: 0;
+  }
+  100% {
+    transform: scale(1.7);
+    opacity: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .doom-contact-robot,
+  .doom-finger-pulse {
+    animation: none;
+  }
 }
 
 @layer base {

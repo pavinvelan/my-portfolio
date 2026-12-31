@@ -9,10 +9,10 @@ function App() {
   return (
     <>
       <Helmet>
-        <title>Portfolio of PAVINVELAN S K - B.Sc. Information Systems Student</title>
+        <title>PAVINVELAN S K - Software Developer</title>
         <meta 
           name="description" 
-          content="This is the portfolio of PAVINVELAN S K. I am a B.Sc. Information Systems student. I love to learn new things and I am always open to collaborating with others." 
+          content="This is the portfolio of PAVINVELAN S K, a Software Developer. I love to learn new things and I am always open to collaborating with others." 
         />
       </Helmet>
       <Routes>

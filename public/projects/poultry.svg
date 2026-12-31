@@ -1,0 +1,34 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="540" viewBox="0 0 960 540" fill="none">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="960" y2="540" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#10281c"/>
+      <stop offset="1" stop-color="#194230"/>
+    </linearGradient>
+  </defs>
+  <rect width="960" height="540" rx="36" fill="url(#bg)"/>
+  <!-- Dashboard frame -->
+  <rect x="92" y="72" width="776" height="396" rx="28" fill="#0b1f16" stroke="#86efac" stroke-opacity="0.35" stroke-width="2.5"/>
+  <!-- Top bar -->
+  <circle cx="136" cy="112" r="9" fill="#4ade80"/>
+  <text x="160" y="118" fill="#dcfce7" font-family="Arial, sans-serif" font-size="20" font-weight="700">LIVE IOT TELEMETRY</text>
+  <rect x="698" y="94" width="128" height="36" rx="18" fill="#22c55e" fill-opacity="0.2" stroke="#4ade80" stroke-opacity="0.5"/>
+  <text x="726" y="118" fill="#86efac" font-family="Arial, sans-serif" font-size="15" font-weight="700">ONLINE</text>
+  <!-- Metric cards -->
+  <rect x="128" y="156" width="218" height="128" rx="20" fill="#163a2a" stroke="#4ade80" stroke-opacity="0.25"/>
+  <text x="156" y="196" fill="#86efac" font-family="Arial, sans-serif" font-size="16" font-weight="600">TEMPERATURE</text>
+  <text x="156" y="252" fill="#f0fdf4" font-family="Arial, sans-serif" font-size="44" font-weight="700">28.4°C</text>
+
+  <rect x="371" y="156" width="218" height="128" rx="20" fill="#163a2a" stroke="#38bdf8" stroke-opacity="0.25"/>
+  <text x="399" y="196" fill="#7dd3fc" font-family="Arial, sans-serif" font-size="16" font-weight="600">HUMIDITY</text>
+  <text x="399" y="252" fill="#f0f9ff" font-family="Arial, sans-serif" font-size="44" font-weight="700">62%</text>
+
+  <rect x="614" y="156" width="218" height="128" rx="20" fill="#163a2a" stroke="#fbbf24" stroke-opacity="0.25"/>
+  <text x="642" y="196" fill="#fde68a" font-family="Arial, sans-serif" font-size="16" font-weight="600">AMMONIA</text>
+  <text x="642" y="252" fill="#fefce8" font-family="Arial, sans-serif" font-size="44" font-weight="700">12 ppm</text>
+  <!-- Live graph -->
+  <rect x="128" y="308" width="704" height="128" rx="20" fill="#133124"/>
+  <path d="M160 398C225 360 280 390 345 352C410 314 470 368 535 344C600 320 660 356 725 330C760 316 786 330 804 322" stroke="#4ade80" stroke-width="5" stroke-linecap="round"/>
+  <path d="M160 412C225 390 280 404 345 384C410 364 470 396 535 376C600 356 660 384 725 366C760 358 786 368 804 360" stroke="#38bdf8" stroke-width="4" stroke-linecap="round" stroke-opacity="0.7"/>
+  <circle cx="535" cy="344" r="9" fill="#bbf7d0"/>
+  <circle cx="725" cy="330" r="9" fill="#bbf7d0"/>
+</svg>

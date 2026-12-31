@@ -2,20 +2,17 @@ import { useEffect, useState } from "react"
 import { FaArrowUp } from "react-icons/fa6"
 
 const DEFAULT_BTN_CLS =
-  "fixed bottom-8 right-6 z-50 flex items-center rounded-full bg-gradient-to-r from-[#A855F7] to-[#00F0FF] p-4 hover:text-xl transition-all duration-300 ease-out"
+  "fixed bottom-8 right-6 z-50 flex items-center rounded-full bg-slate-900 text-white shadow-lg p-4 hover:scale-110 transition-transform duration-300 ease-out"
 const SCROLL_THRESHOLD = 50
 
 const ScrollToTop = () => {
-  const [btnCls, setBtnCls] = useState(DEFAULT_BTN_CLS + " hidden")
+  const [isVisible, setIsVisible] = useState(false)
 
   useEffect(() => {
     const handleScroll = () => {
-      if (window.scrollY > SCROLL_THRESHOLD) {
-        setBtnCls(DEFAULT_BTN_CLS)
-      } else {
-        setBtnCls(DEFAULT_BTN_CLS + " hidden")
-      }
+      setIsVisible(window.scrollY > SCROLL_THRESHOLD)
     }
+    handleScroll()
     window.addEventListener("scroll", handleScroll, { passive: true })
     return () => {
       window.removeEventListener("scroll", handleScroll)
@@ -25,7 +22,12 @@ const ScrollToTop = () => {
   const onClickBtn = () => window.scrollTo({ top: 0, behavior: "smooth" })
 
   return (
-    <button className={btnCls} onClick={onClickBtn}>
+    <button
+      type="button"
+      aria-label="Scroll to top"
+      className={isVisible ? DEFAULT_BTN_CLS : `${DEFAULT_BTN_CLS} hidden`}
+      onClick={onClickBtn}
+    >
       <FaArrowUp />
     </button>
   )

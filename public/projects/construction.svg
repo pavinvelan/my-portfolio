@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="540" viewBox="0 0 960 540" fill="none">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="960" y2="540" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#2a231c"/>
+      <stop offset="1" stop-color="#443728"/>
+    </linearGradient>
+  </defs>
+  <rect width="960" height="540" rx="36" fill="url(#bg)"/>
+  <!-- Architectural grid -->
+  <line x1="80" y1="426" x2="880" y2="426" stroke="#fed7aa" stroke-opacity="0.5" stroke-width="4" stroke-linecap="round"/>
+  <!-- Modern building silhouettes -->
+  <rect x="190" y="210" width="160" height="216" rx="10" fill="#fef3c7" fill-opacity="0.9"/>
+  <rect x="374" y="114" width="212" height="312" rx="12" fill="#f59e0b" fill-opacity="0.92"/>
+  <rect x="610" y="246" width="160" height="180" rx="10" fill="#e7e5e4" fill-opacity="0.88"/>
+  <!-- Windows -->
+  <rect x="220" y="242" width="40" height="36" rx="6" fill="#443728"/>
+  <rect x="280" y="242" width="40" height="36" rx="6" fill="#443728"/>
+  <rect x="220" y="298" width="40" height="36" rx="6" fill="#443728"/>
+  <rect x="280" y="298" width="40" height="36" rx="6" fill="#443728"/>
+
+  <rect x="410" y="156" width="56" height="44" rx="6" fill="#2a231c"/>
+  <rect x="494" y="156" width="56" height="44" rx="6" fill="#2a231c"/>
+  <rect x="410" y="220" width="56" height="44" rx="6" fill="#2a231c"/>
+  <rect x="494" y="220" width="56" height="44" rx="6" fill="#2a231c"/>
+  <rect x="410" y="284" width="56" height="44" rx="6" fill="#2a231c"/>
+  <rect x="494" y="284" width="56" height="44" rx="6" fill="#2a231c"/>
+  <rect x="452" y="352" width="56" height="74" rx="6" fill="#2a231c"/>
+
+  <rect x="640" y="278" width="40" height="36" rx="6" fill="#443728"/>
+  <rect x="700" y="278" width="40" height="36" rx="6" fill="#443728"/>
+  <rect x="640" y="334" width="40" height="36" rx="6" fill="#443728"/>
+  <rect x="700" y="334" width="40" height="36" rx="6" fill="#443728"/>
+  <!-- Crane boom -->
+  <path d="M138 426V138M138 138H348M138 138L216 90L348 138" stroke="#fde68a" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+  <line x1="312" y1="138" x2="312" y2="188" stroke="#fde68a" stroke-width="4"/>
+  <!-- MERN badge -->
+  <rect x="652" y="76" width="214" height="52" rx="26" fill="#ffffff" fill-opacity="0.12" stroke="#fde68a" stroke-opacity="0.5"/>
+  <text x="688" y="109" fill="#fef3c7" font-family="Arial, sans-serif" font-size="18" font-weight="700">MERN STACK</text>
+</svg>

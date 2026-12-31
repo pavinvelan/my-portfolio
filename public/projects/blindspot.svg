@@ -1,0 +1,34 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="540" viewBox="0 0 960 540" fill="none">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="960" y2="540" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#0d2630"/>
+      <stop offset="1" stop-color="#143c4d"/>
+    </linearGradient>
+    <radialGradient id="radar" cx="0.5" cy="0.5" r="0.5">
+      <stop offset="0" stop-color="#22d3ee" stop-opacity="0.45"/>
+      <stop offset="1" stop-color="#22d3ee" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <rect width="960" height="540" rx="36" fill="url(#bg)"/>
+  <circle cx="480" cy="270" r="210" fill="url(#radar)"/>
+  <circle cx="480" cy="270" r="195" stroke="#67e8f9" stroke-opacity="0.25" stroke-width="2" stroke-dasharray="8 8"/>
+  <circle cx="480" cy="270" r="135" stroke="#67e8f9" stroke-opacity="0.32" stroke-width="2"/>
+  <path d="M295 270C295 190 365 140 480 140C595 140 665 190 665 270C665 350 595 400 480 400C365 400 295 350 295 270Z" fill="#0f172a" stroke="#38bdf8" stroke-width="3" opacity="0.5"/>
+  <!-- Top-down vehicle body -->
+  <rect x="395" y="128" width="170" height="284" rx="52" fill="#e0f2fe" fill-opacity="0.95"/>
+  <rect x="415" y="178" width="130" height="62" rx="18" fill="#0c4a6e"/>
+  <rect x="418" y="318" width="124" height="44" rx="14" fill="#0c4a6e"/>
+  <rect x="418" y="248" width="124" height="62" rx="12" fill="#bae6fd"/>
+  <!-- Blindspot arcs -->
+  <path d="M360 190C315 225 315 315 360 350" stroke="#f59e0b" stroke-width="8" stroke-linecap="round"/>
+  <path d="M332 162C272 212 272 328 332 378" stroke="#f59e0b" stroke-width="5" stroke-linecap="round" stroke-opacity="0.55"/>
+  <path d="M600 190C645 225 645 315 600 350" stroke="#22d3ee" stroke-width="8" stroke-linecap="round"/>
+  <path d="M628 162C688 212 688 328 628 378" stroke="#22d3ee" stroke-width="5" stroke-linecap="round" stroke-opacity="0.55"/>
+  <!-- Camera lens badges -->
+  <rect x="90" y="72" width="190" height="52" rx="26" fill="#ffffff" fill-opacity="0.12" stroke="#67e8f9" stroke-opacity="0.45"/>
+  <circle cx="122" cy="98" r="10" fill="#22d3ee"/>
+  <text x="145" y="104" fill="#e0f2fe" font-family="Arial, sans-serif" font-size="18" font-weight="700">EDGE AI</text>
+  <rect x="680" y="416" width="190" height="52" rx="26" fill="#ffffff" fill-opacity="0.12" stroke="#fbbf24" stroke-opacity="0.5"/>
+  <circle cx="712" cy="442" r="10" fill="#f59e0b"/>
+  <text x="735" y="448" fill="#fef3c7" font-family="Arial, sans-serif" font-size="18" font-weight="700">360° CAM</text>
+</svg>

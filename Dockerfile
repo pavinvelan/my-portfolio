@@ -3,6 +3,14 @@ FROM node:20-alpine AS build
 
 WORKDIR /app
 
+# Build-time Vite environment variables
+ARG VITE_WEB3FORMS_KEY
+ARG VITE_GTM_ID
+ARG VITE_API_URL
+ENV VITE_WEB3FORMS_KEY=$VITE_WEB3FORMS_KEY
+ENV VITE_GTM_ID=$VITE_GTM_ID
+ENV VITE_API_URL=$VITE_API_URL
+
 # Install dependencies first (better caching)
 COPY package*.json ./
 RUN npm install

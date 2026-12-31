@@ -1,0 +1,245 @@
+.pusher-robot-wrap {
+  position: relative;
+  display: flex;
+  align-items: flex-end;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+
+.pusher-robot-arrive {
+  animation: pusher-teleport-in 0.55s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+@keyframes pusher-teleport-in {
+  0% {
+    opacity: 0;
+    transform: scale(0.72) translateY(10px);
+    filter: brightness(1.6) drop-shadow(0 0 18px rgba(16, 185, 129, 0.85));
+  }
+  65% {
+    opacity: 1;
+    transform: scale(1.04) translateY(-2px);
+    filter: brightness(1.15) drop-shadow(0 0 10px rgba(56, 189, 248, 0.45));
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1) translateY(0);
+    filter: brightness(1);
+  }
+}
+
+/* Sized to exact 711x857 aspect ratio so left flat palm hugs the React card border */
+.pusher-robot {
+  position: relative;
+  flex: none;
+  width: 146px;
+  height: 176px;
+  margin-left: -26px;
+  margin-bottom: 2px;
+  transform-origin: 2% 44%;
+  animation: pusher-push-body 0.68s ease-in-out infinite;
+  filter: drop-shadow(0 8px 14px rgba(15, 23, 42, 0.16));
+}
+
+.pusher-robot-part {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  pointer-events: none;
+  will-change: transform;
+}
+
+/* Rear driving leg (viewer's right) */
+.pusher-robot-leg-r {
+  transform-origin: 57.95% 68.61%;
+  animation: pusher-stride-r 0.68s linear infinite;
+  z-index: 0;
+}
+
+/* Front bracing leg (viewer's left) */
+.pusher-robot-leg-l {
+  transform-origin: 45.57% 69.54%;
+  animation: pusher-stride-l 0.68s linear infinite;
+  z-index: 1;
+}
+
+/* Articulated right waving hand/forearm — pivots cleanly inside dark metallic elbow joint */
+.pusher-robot-arm {
+  transform-origin: 75.81% 44.11%;
+  transform: rotate(-4deg);
+  animation: pusher-gentle-wave 1.36s ease-in-out infinite;
+  z-index: 2;
+}
+
+.is-waving .pusher-robot-arm {
+  animation: pusher-wave-hi 0.68s ease-in-out infinite;
+}
+
+/* Upper body, head, and flat pushing left palm */
+.pusher-robot-torso {
+  z-index: 3;
+}
+
+.pusher-robot-bubble {
+  position: absolute;
+  top: -26px;
+  left: 52%;
+  transform: translateX(-50%) scale(0.55) translateY(8px);
+  opacity: 0;
+  pointer-events: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  white-space: nowrap;
+  padding: 5px 12px;
+  border-radius: 9999px;
+  background: #ffffff;
+  border: 1px solid #bae6fd;
+  color: #0f172a;
+  font-size: 11.5px;
+  font-weight: 700;
+  box-shadow: 0 8px 20px rgba(15, 23, 42, 0.14);
+  transition: transform 0.3s cubic-bezier(0.34, 1.56, 0.64, 1), opacity 0.22s ease;
+  z-index: 5;
+}
+
+.is-waving .pusher-robot-bubble {
+  opacity: 1;
+  transform: translateX(-50%) scale(1) translateY(0);
+}
+
+.pusher-robot-shadow {
+  position: absolute;
+  bottom: 0px;
+  left: 2px;
+  width: 92px;
+  height: 11px;
+  border-radius: 9999px;
+  background: radial-gradient(ellipse at center, rgba(15, 23, 42, 0.28) 0%, rgba(15, 23, 42, 0) 74%);
+  animation: pusher-shadow-pulse 0.34s ease-in-out infinite;
+}
+
+/* Subtle floor scuff puffs kicking back from the pushing boots */
+.pusher-dust {
+  position: absolute;
+  bottom: 5px;
+  left: 84px;
+  width: 9px;
+  height: 9px;
+  border-radius: 9999px;
+  background: radial-gradient(circle, rgba(148, 163, 184, 0.42) 0%, rgba(148, 163, 184, 0) 72%);
+  opacity: 0;
+  pointer-events: none;
+  z-index: 0;
+}
+
+.pusher-dust-a {
+  animation: pusher-dust-kick 0.68s ease-out infinite;
+}
+
+.pusher-dust-b {
+  width: 7px;
+  height: 7px;
+  bottom: 3px;
+  left: 78px;
+  animation: pusher-dust-kick 0.68s ease-out 0.34s infinite;
+}
+
+/* Whole-body push effort dip synced 2x per full stride, pivoted right at the left palm */
+@keyframes pusher-push-body {
+  0%, 100% {
+    transform: rotate(-1deg) translateY(0.5px);
+  }
+  25% {
+    transform: rotate(-2.2deg) translateY(2.5px);
+  }
+  50% {
+    transform: rotate(-1deg) translateY(0.5px);
+  }
+  75% {
+    transform: rotate(-2.2deg) translateY(2.5px);
+  }
+}
+
+/* Alternating pushing walk stride: +deg drives foot left (forward), -deg pushes foot right (back) */
+@keyframes pusher-stride-l {
+  0% {
+    transform: translateY(0.4px) rotate(7deg);
+  }
+  25% {
+    transform: translateY(0.4px) rotate(-6deg);
+  }
+  50% {
+    transform: translateY(-2.2px) rotate(-14deg);
+  }
+  75% {
+    transform: translateY(-3.6px) rotate(-2deg);
+  }
+  100% {
+    transform: translateY(0.4px) rotate(7deg);
+  }
+}
+
+@keyframes pusher-stride-r {
+  0% {
+    transform: translateY(-2.2px) rotate(-10deg);
+  }
+  25% {
+    transform: translateY(-3.6px) rotate(4deg);
+  }
+  50% {
+    transform: translateY(0.4px) rotate(10deg);
+  }
+  75% {
+    transform: translateY(0.4px) rotate(-2deg);
+  }
+  100% {
+    transform: translateY(-2.2px) rotate(-10deg);
+  }
+}
+
+@keyframes pusher-shadow-pulse {
+  0%, 100% {
+    transform: scaleX(0.96);
+    opacity: 0.9;
+  }
+  50% {
+    transform: scaleX(1.08);
+    opacity: 1;
+  }
+}
+
+@keyframes pusher-dust-kick {
+  0% {
+    transform: translate(0, 0) scale(0.5);
+    opacity: 0;
+  }
+  20% {
+    opacity: 0.8;
+  }
+  100% {
+    transform: translate(22px, -7px) scale(1.8);
+    opacity: 0;
+  }
+}
+
+@keyframes pusher-gentle-wave {
+  0%, 100% {
+    transform: rotate(-5deg);
+  }
+  50% {
+    transform: rotate(6deg);
+  }
+}
+
+@keyframes pusher-wave-hi {
+  0%, 100% {
+    transform: rotate(-13deg);
+  }
+  50% {
+    transform: rotate(13deg);
+  }
+}

@@ -9,7 +9,7 @@ export const personalData = {
   github: 'https://github.com/pavinvelan',
   facebook: 'https://www.facebook.com/share/1GmsZgcVub/',
   linkedIn: 'https://www.linkedin.com/in/pavinvelan-sk',
-  instagram: 'https://www.instagram.com/_.pavin_r11._?igsh=MThxdzl0NXRtaDB2dA==',
+  whatsapp: 'https://wa.me/917904081525',
   stackOverflow: '',
   leetcode: "",
   devUsername: "pavinvelan",

@@ -1,70 +1,135 @@
+import { useEffect, useState } from "react"
 import { experiences } from "@/utils/data/experience"
-import { BsPersonWorkspace } from "react-icons/bs"
 import experienceAnimation from '@/assets/lottie/code.json'
 import AnimationLottie from "../helper/AnimationLottie"
-import GlowCard from "../helper/GlowCard"
 import DecryptedText from "../DecryptedText"
+import Folder from "../Folder"
+
+function ExperienceCardContent({ experience }) {
+  return (
+    <div
+      className="flex h-full w-full flex-col box-border text-left"
+      style={{
+        padding: 'calc(9px * var(--folder-scale)) calc(9px * var(--folder-scale))',
+        gap: 'calc(3px * var(--folder-scale))'
+      }}
+    >
+      <div
+        className="font-semibold uppercase tracking-tight text-blue-600"
+        style={{
+          fontSize: 'calc(5.8px * var(--folder-scale))',
+          lineHeight: 1.2
+        }}
+      >
+        {experience.duration}
+      </div>
+
+      <div
+        className="font-bold text-slate-900"
+        style={{
+          fontSize: 'calc(8.2px * var(--folder-scale))',
+          lineHeight: 1.15
+        }}
+      >
+        {experience.title}
+      </div>
+
+      <div
+        className="font-medium text-slate-600"
+        style={{
+          fontSize: 'calc(6px * var(--folder-scale))',
+          lineHeight: 1.25
+        }}
+      >
+        {experience.company}
+      </div>
+
+      <div
+        className="w-full bg-slate-200 flex-none"
+        style={{
+          height: '1px',
+          margin: 'calc(2px * var(--folder-scale)) 0'
+        }}
+      />
+
+      {experience.description && (
+        <p
+          className="text-slate-600 m-0"
+          style={{
+            fontSize: 'calc(5.7px * var(--folder-scale))',
+            lineHeight: 1.32
+          }}
+        >
+          {experience.description}
+        </p>
+      )}
+    </div>
+  )
+}
 
 function Experience() {
+  const [folderSize, setFolderSize] = useState(2.0)
+
+  useEffect(() => {
+    const updateSize = () => {
+      if (window.innerWidth < 480) setFolderSize(1.15)
+      else if (window.innerWidth < 640) setFolderSize(1.4)
+      else if (window.innerWidth < 1024) setFolderSize(1.75)
+      else setFolderSize(2.0)
+    }
+    updateSize()
+    window.addEventListener('resize', updateSize)
+    return () => window.removeEventListener('resize', updateSize)
+  }, [])
+
+  const folderItems = experiences.map(experience => ({
+    title: experience.title,
+    content: <ExperienceCardContent experience={experience} />
+  }))
+
   return (
-    <div id="experience" className="relative z-50 border-t my-12 lg:my-24 border-zinc-800">
-      <div className="flex justify-center my-5 lg:py-8">
+    <div id="experience" className="relative z-50 border-t my-8 lg:my-12 border-slate-200">
+      <div className="flex justify-center mt-5 mb-2 lg:pt-6 lg:pb-2">
         <div className="flex items-center">
-          <span className="w-24 h-[2px] bg-[#1a1a1a]"></span>
-          <span className="bg-[#1a1a1a] w-fit text-white p-2 px-5 text-xl rounded-md">
+          <span id="experiences-line-left" className="w-24 h-[2px] bg-slate-200"></span>
+          <span id="experiences-pill" className="apple-glass-pill w-fit text-white p-2 px-5 text-xl rounded-full">
             <DecryptedText text="Experiences" animateOn="view" revealDirection="center" />
           </span>
-          <span className="w-24 h-[2px] bg-[#1a1a1a]"></span>
+          <span className="w-24 h-[2px] bg-slate-200"></span>
         </div>
       </div>
 
-      <div className="py-8">
-        <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 lg:gap-16">
-          <div className="flex justify-center items-start">
-            <div className="w-full h-full">
-              <AnimationLottie animationPath={experienceAnimation} />
+      <div className="pt-2 pb-4">
+        <div className="grid grid-cols-1 lg:grid-cols-2 gap-6 lg:gap-12 items-center">
+          <div className="flex justify-center items-center">
+            <div className="w-full h-full -my-4 lg:-my-8">
+              <AnimationLottie animationPath={experienceAnimation} width="100%" />
             </div>
           </div>
 
-          <div>
-            <div className="flex flex-col gap-6">
-              {experiences.map(experience => (
-                <GlowCard key={experience.id} identifier={`experience-${experience.id}`}>
-                  <div className="p-3 relative">
-                    <img
-                      src="/blur-23.svg"
-                      alt="Hero"
-                      width={1080}
-                      height={200}
-                      className="absolute bottom-0 opacity-80"
-                    />
-                    <div className="flex justify-center">
-                      <div className="text-xs sm:text-sm text-zinc-300">
-                        <DecryptedText text={experience.duration} animateOn="view" revealDirection="center" />
-                      </div>
-                    </div>
-                    <div className="flex items-center gap-x-8 px-3 py-5">
-                      <div className="text-zinc-400 transition-all duration-300 hover:scale-125">
-                        <BsPersonWorkspace size={36} />
-                      </div>
-                      <div>
-                        <div className="text-base sm:text-xl mb-2 font-medium uppercase">
-                          <DecryptedText text={experience.title} animateOn="view" revealDirection="start" />
-                        </div>
-                        <div className="text-sm sm:text-base">
-                          <DecryptedText text={experience.company} animateOn="view" revealDirection="start" />
-                        </div>
-                      </div>
-                    </div>
-                    {experience.description && (
-                      <div className="text-sm text-gray-400 px-3 pb-3 leading-relaxed">
-                        <DecryptedText text={experience.description} animateOn="view" revealDirection="start" maxIterations={15} />
-                      </div>
-                    )}
-                  </div>
-                </GlowCard>
-              ))}
-            </div>
+          <div className="flex flex-col items-center justify-center pt-14 pb-6 lg:pt-16 lg:pb-8">
+            <Folder
+              label="Experiences"
+              frontLabel="Open me"
+              items={folderItems}
+              mode="flap"
+              variant="solid"
+              layout="spread"
+              color="#3d8bff"
+              paperColor="#ffffff"
+              tabPosition="right"
+              openOn="click"
+              size={folderSize}
+              frost={0.25}
+              tilt={0.5}
+              speed={1}
+              bounce={0.4}
+              peek
+              intro
+              draggable
+              zoomOnClick
+              theme="light"
+            />
           </div>
         </div>
       </div>

@@ -1,7 +1,7 @@
 /* eslint-disable react/no-unknown-property */
 import { useRef, useMemo } from 'react'
 import { Canvas, useFrame } from '@react-three/fiber'
-import { RoundedBox, Float, MeshTransmissionMaterial, Environment, ContactShadows } from '@react-three/drei'
+import { RoundedBox, Float, Environment, ContactShadows } from '@react-three/drei'
 import * as THREE from 'three'
 
 // ─── Floating Cube ──────────────────────────────────────────────────
